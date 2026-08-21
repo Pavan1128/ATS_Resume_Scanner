@@ -1,0 +1,437 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ATS Resume Result</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{% static 'css/ats_result.css' %}">
+
+</head>
+
+<body>
+
+<!-- Aurora Background -->
+
+<div class="aurora">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="container-fluid py-3 px-4">
+
+<div class="row g-3">
+
+<!-- ================= LEFT PANEL ================= -->
+
+<div class="col-lg-3">
+
+<div class="glass-card score-card">
+
+<h2 class="title">
+ATS Score
+</h2>
+
+<div class="score-circle">
+
+<svg width="220"
+     height="220">
+
+<defs>
+
+<linearGradient id="scoreGradient">
+
+<stop offset="0%" stop-color="#00d4ff"/>
+
+<stop offset="100%" stop-color="#00ff99"/>
+
+</linearGradient>
+
+</defs>
+
+<circle
+
+class="bg-circle"
+
+cx="100"
+
+cy="100"
+
+r="80">
+</circle>
+
+<circle
+
+id="scoreCircle"
+
+class="score-progress"
+
+cx="100"
+
+cy="100"
+
+r="80">
+
+</circle>
+
+</svg>
+
+<div class="score-text">
+
+<h1 id="scoreCounter">
+
+0%
+
+</h1>
+
+<p>
+
+ATS Score
+
+</p>
+
+</div>
+
+</div>
+
+<div class="text-center mt-3">
+
+{% if ats_score >= 80 %}
+
+<span class="badge bg-success px-4 py-2 fs-6">
+
+Excellent Resume
+
+</span>
+
+{% elif ats_score >= 60 %}
+
+<span class="badge bg-warning text-dark px-4 py-2 fs-6">
+
+Good Resume
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger px-4 py-2 fs-6">
+
+Needs Improvement
+
+</span>
+
+{% endif %}
+
+</div>
+
+<div class="mini-stats mt-4">
+
+<div class="mini-box">
+
+<h3>
+
+{{ matched_skills|length }}
+
+</h3>
+
+<p>
+
+Matched
+
+</p>
+
+</div>
+
+<div class="mini-box">
+
+<h3>
+
+{{ missing_skills|length }}
+
+</h3>
+
+<p>
+
+Missing
+
+</p>
+
+</div>
+
+<div class="mini-box">
+
+<h3>
+
+{{ ats_score }}%
+
+</h3>
+
+<p>
+
+Overall
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= RIGHT PANEL ================= -->
+
+<div class="col-lg-9">
+
+<div class="glass-card">
+
+<h1 class="analysis-title">
+
+AI Resume Analysis
+
+</h1>
+
+<div class="row g-3">
+
+<!-- Matched -->
+
+<div class="col-md-6">
+
+<div class="skill-card success">
+
+<h3>
+
+✅ Matched Skills
+
+</h3>
+
+<ul>
+
+{% for skill in matched_skills %}
+
+<li>
+
+{{ skill }}
+
+</li>
+
+{% empty %}
+
+<li>
+
+No matched skills found.
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Missing -->
+
+<div class="col-md-6">
+
+<div class="skill-card danger">
+
+<h3>
+
+❌ Missing Skills
+
+</h3>
+
+<ul>
+
+{% for skill in missing_skills %}
+
+<li>
+
+{{ skill }}
+
+</li>
+
+{% empty %}
+
+<li>
+
+No missing skills.
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PART 1 ENDS -->
+<!-- ================= AI Suggestions ================= -->
+
+<div class="glass-box mt-3">
+
+    <h3>
+        💡 AI Suggestions
+    </h3>
+
+    <ul class="suggestion-list">
+
+        {% for suggestion in suggestions %}
+
+            <li>
+
+                {{ suggestion }}
+
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+<!-- ================= Resume Summary ================= -->
+
+<div class="glass-box mt-3">
+
+    <h3>
+
+        📄 Resume Summary
+
+    </h3>
+
+    <p>
+
+        Your resume has been analyzed using our AI-powered ATS Engine.
+        The ATS score is calculated based on technical skill matching,
+        resume quality, keyword relevance, and modern ATS compatibility.
+
+    </p>
+
+</div>
+
+<!-- ================= Bottom Statistics ================= -->
+
+<div class="row mt-3 g-3">
+
+    <div class="col-md-4">
+
+        <div class="stat-card">
+
+            <h2>
+
+                {{ ats_score }}%
+
+            </h2>
+
+            <p>
+
+                ATS Score
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="stat-card">
+
+            <h2>
+
+                {{ matched_skills|length }}
+
+            </h2>
+
+            <p>
+
+                Matched Skills
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="stat-card">
+
+            <h2>
+
+                {{ missing_skills|length }}
+
+            </h2>
+
+            <p>
+
+                Missing Skills
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= Buttons ================= -->
+
+<div class="text-center mt-3">
+
+    <a href="{% url 'student_dashboard' %}"
+
+       class="btn btn-primary me-2">
+
+        Scan Another Resume
+
+    </a>
+
+   <a href="{% url 'download_report' %}"
+   class="btn btn-success btn-lg">
+
+    Download Report
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const ATS_SCORE = Number("{{ ats_score|default:'0' }}");
+
+</script>
+
+<script src="{% static 'js/ats_result.js' %}"></script>
+
+</body>
+
+</html> 

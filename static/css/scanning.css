@@ -1,0 +1,456 @@
+/* ==========================
+   Google Font
+========================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    background:#07111f;
+    color:#fff;
+    position:relative;
+}
+
+/* ==========================
+   Aurora Background
+========================== */
+
+.aurora{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-2;
+}
+
+.aurora span{
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(120px);
+    animation:move 18s linear infinite;
+}
+
+.aurora span:nth-child(1){
+    background:#00d4ff;
+    top:-100px;
+    left:-100px;
+}
+
+.aurora span:nth-child(2){
+    background:#00ff99;
+    bottom:-120px;
+    right:-100px;
+    animation-duration:20s;
+}
+
+.aurora span:nth-child(3){
+    background:#8a2eff;
+    top:40%;
+    left:60%;
+    animation-duration:25s;
+}
+
+.aurora span:nth-child(4){
+    background:#ff4dd2;
+    bottom:10%;
+    left:20%;
+    animation-duration:22s;
+}
+
+@keyframes move{
+
+    0%{
+        transform:translate(0,0) scale(1);
+    }
+
+    25%{
+        transform:translate(120px,-80px) scale(1.2);
+    }
+
+    50%{
+        transform:translate(-120px,100px) scale(.9);
+    }
+
+    75%{
+        transform:translate(100px,60px) scale(1.1);
+    }
+
+    100%{
+        transform:translate(0,0) scale(1);
+    }
+
+}
+
+/* ==========================
+   Glass Card
+========================== */
+
+.scanner-card{
+
+    width:600px;
+    max-width:95%;
+    padding:45px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+
+        0 15px 40px rgba(0,0,0,.45),
+
+        inset 0 0 25px rgba(255,255,255,.05);
+
+}
+
+/* ==========================
+   Title
+========================== */
+
+.scanner-card h2{
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+/* ==========================
+   Scanner Area
+========================== */
+
+.scanner-wrapper{
+
+    width:260px;
+
+    height:260px;
+
+    margin:40px auto;
+
+    position:relative;
+
+}
+
+.progress-ring{
+
+    transform:rotate(-90deg);
+
+}
+
+/* Background Circle */
+
+.bg-circle{
+
+    fill:none;
+
+    stroke:rgba(255,255,255,.12);
+
+    stroke-width:12;
+
+}
+
+/* Progress Circle */
+
+.progress-circle{
+
+    fill:none;
+
+    stroke:url(#gradient);
+
+    stroke-width:12;
+
+    stroke-linecap:round;
+
+    stroke-dasharray:628;
+
+    stroke-dashoffset:628;
+
+    transition:stroke-dashoffset .35s;
+
+    filter:drop-shadow(0 0 12px #00d4ff);
+
+}
+
+/* Percentage */
+
+.percentage{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.percentage h1{
+
+    font-size:48px;
+
+    font-weight:700;
+
+    color:#fff;
+
+}
+
+/* ==========================
+   AI Pulse
+========================== */
+
+.scanner-wrapper::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:18px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(0,255,255,.25);
+
+    animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(.95);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(1.08);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================
+   Scanner Line
+========================== */
+
+.scanner-line{
+
+    position:absolute;
+
+    width:190px;
+
+    height:3px;
+
+    left:35px;
+
+    top:35px;
+
+    background:linear-gradient(90deg,
+
+        transparent,
+
+        #00ffea,
+
+        transparent);
+
+    box-shadow:0 0 18px #00ffea;
+
+    animation:scan 2.5s linear infinite;
+
+}
+
+@keyframes scan{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(185px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================
+   Status
+========================== */
+
+#statusText{
+
+    font-size:20px;
+
+    font-weight:500;
+
+    min-height:30px;
+
+}
+
+/* ==========================
+   Progress Bar
+========================== */
+
+.progress{
+
+    height:10px;
+
+    background:rgba(255,255,255,.12);
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    background:linear-gradient(
+
+        90deg,
+
+        #00d4ff,
+
+        #00ff99
+
+    );
+
+}
+
+/* ==========================
+   Floating Glow
+========================== */
+
+.scanner-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    background:#00d4ff;
+
+    filter:blur(90px);
+
+    opacity:.12;
+
+    top:-70px;
+
+    right:-70px;
+
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media(max-width:768px){
+
+.scanner-card{
+
+padding:30px 20px;
+
+}
+
+.scanner-wrapper{
+
+width:220px;
+
+height:220px;
+
+}
+
+.progress-ring{
+
+width:220px;
+
+height:220px;
+
+}
+
+.percentage h1{
+
+font-size:40px;
+
+}
+
+.scanner-line{
+
+width:160px;
+
+left:30px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.scanner-card{
+
+padding:25px 18px;
+
+}
+
+.scanner-wrapper{
+
+width:180px;
+
+height:180px;
+
+}
+
+.progress-ring{
+
+width:180px;
+
+height:180px;
+
+}
+
+.percentage h1{
+
+font-size:34px;
+
+}
+
+#statusText{
+
+font-size:17px;
+
+}
+
+}

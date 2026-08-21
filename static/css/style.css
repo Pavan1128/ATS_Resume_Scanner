@@ -1,0 +1,22 @@
+body{
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    min-height: 100vh;
+    color: white;
+}
+
+.navbar{
+    background: rgba(255,255,255,0.1) !important;
+    backdrop-filter: blur(10px);
+}
+
+h1{
+    font-weight: bold;
+}
+
+.btn{
+    transition: 0.4s;
+}
+
+.btn:hover{
+    transform: translateY(-5px);
+}

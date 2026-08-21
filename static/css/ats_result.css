@@ -1,0 +1,854 @@
+/* =========================================================
+   ATS RESULT CSS
+   PART 3A
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html,
+body{
+
+    width:100%;
+    min-height:100vh;
+    background:#07111f;
+    color:#fff;
+    overflow-x:hidden;
+
+}
+
+/* =========================
+        Aurora
+========================= */
+
+.aurora{
+
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    overflow:hidden;
+
+}
+
+.aurora span{
+
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(120px);
+    animation:auroraMove 18s linear infinite;
+
+}
+
+.aurora span:nth-child(1){
+
+    background:#00d4ff;
+    top:-120px;
+    left:-100px;
+
+}
+
+.aurora span:nth-child(2){
+
+    background:#00ff99;
+    bottom:-120px;
+    right:-100px;
+    animation-duration:20s;
+
+}
+
+.aurora span:nth-child(3){
+
+    background:#8a2eff;
+    left:65%;
+    top:40%;
+    animation-duration:22s;
+
+}
+
+.aurora span:nth-child(4){
+
+    background:#ff4dc4;
+    bottom:10%;
+    left:15%;
+    animation-duration:24s;
+
+}
+
+@keyframes auroraMove{
+
+    0%{
+
+        transform:translate(0,0) scale(1);
+
+    }
+
+    25%{
+
+        transform:translate(100px,-60px) scale(1.1);
+
+    }
+
+    50%{
+
+        transform:translate(-120px,80px) scale(.9);
+
+    }
+
+    75%{
+
+        transform:translate(70px,30px) scale(1.05);
+
+    }
+
+    100%{
+
+        transform:translate(0,0) scale(1);
+
+    }
+
+}
+
+/* =========================
+        Layout
+========================= */
+
+.container-fluid{
+
+    padding:20px 30px;
+
+}
+
+.row{
+
+    align-items:flex-start;
+
+}
+
+/* =========================
+      Glass Card
+========================= */
+
+.glass-card{
+
+    background:rgba(255,255,255,.07);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:24px;
+
+    padding:22px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.35);
+
+    transition:.4s;
+
+}
+
+.glass-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 20px 45px rgba(0,212,255,.18);
+
+}
+
+.glass-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:240px;
+    height:240px;
+
+    background:rgba(0,212,255,.12);
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    top:-100px;
+    right:-100px;
+
+}
+
+.glass-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:200px;
+    height:200px;
+
+    background:rgba(0,255,153,.10);
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    bottom:-80px;
+    left:-80px;
+
+}
+
+/* =========================
+      Headings
+========================= */
+
+.title,
+.analysis-title{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+}
+
+.analysis-title{
+
+    margin-bottom:25px;
+
+}
+
+/* =========================
+      Score Circle
+========================= */
+
+.score-card{
+
+    text-align:center;
+
+}
+
+.score-circle{
+
+    width:180px;
+
+    height:180px;
+
+    margin:auto;
+
+    position:relative;
+
+}
+
+.score-circle svg{
+
+    width:180px;
+    height:180px;
+
+    display:block;
+
+    margin:auto;
+
+    transform:rotate(-90deg);
+
+}
+
+.bg-circle{
+
+    fill:none;
+
+    stroke:rgba(255,255,255,.10);
+
+    stroke-width:12;
+
+}
+.score-progress{
+
+    fill:none;
+
+    stroke:url(#scoreGradient);
+
+    stroke-width:12;
+
+    stroke-linecap:round;
+
+    stroke-dasharray:628.32;
+
+    stroke-dashoffset:628.32;
+
+}
+
+.score-text{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+}
+
+.score-text h1{
+
+    font-size:46px;
+
+    font-weight:700;
+
+    margin-bottom:5px;
+
+}
+
+.score-text p{
+
+    color:#cfcfcf;
+
+    margin:0;
+
+}
+
+/* ======== END PART 3A ======== */
+/* =========================================================
+   ATS RESULT CSS
+   PART 3B
+========================================================= */
+
+/* =========================
+      Mini Statistics
+========================= */
+
+.mini-stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:10px;
+
+    margin-top:25px;
+
+}
+
+.mini-box{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:15px;
+
+    padding:15px 10px;
+
+    text-align:center;
+
+}
+
+.mini-box h3{
+
+    font-size:24px;
+
+    color:#00d4ff;
+
+    margin-bottom:5px;
+
+    font-weight:700;
+
+}
+
+.mini-box p{
+
+    margin:0;
+
+    color:#cfcfcf;
+
+    font-size:14px;
+
+}
+
+/* =========================
+      Skill Cards
+========================= */
+
+.skill-card{
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:18px;
+
+    padding:18px;
+
+    height:240px;
+
+    overflow-y:auto;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.skill-card.success{
+
+    border-left:5px solid #00ff99;
+
+}
+
+.skill-card.danger{
+
+    border-left:5px solid #ff4d6d;
+
+}
+
+.skill-card h3{
+
+    font-size:20px;
+
+    margin-bottom:15px;
+
+}
+
+.skill-card ul{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+
+}
+
+.skill-card li{
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:10px;
+
+    padding:10px 12px;
+
+    margin-bottom:8px;
+
+    transition:.3s;
+
+}
+
+.skill-card li:hover{
+
+    background:rgba(0,212,255,.12);
+
+    transform:translateX(6px);
+
+}
+
+/* =========================
+      Glass Box
+========================= */
+
+.glass-box{
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:18px;
+
+    padding:18px;
+
+    margin-top:15px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.glass-box h3{
+
+    margin-bottom:15px;
+
+}
+
+/* =========================
+      Suggestions
+========================= */
+
+.suggestion-list{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+
+}
+
+.suggestion-list li{
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:10px;
+
+    padding:8px 12px;
+
+    margin-bottom:8px;
+
+    transition:.3s;
+
+}
+
+.suggestion-list li:hover{
+
+    background:rgba(0,212,255,.12);
+
+    transform:translateX(6px);
+
+}
+
+/* =========================
+      Statistics
+========================= */
+
+.stat-card{
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    text-align:center;
+
+    padding:15px;
+
+    transition:.3s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.stat-card h2{
+
+    color:#00d4ff;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+
+}
+
+.stat-card p{
+
+    margin:0;
+
+    color:#d8d8d8;
+
+}
+
+/* =========================
+      Buttons
+========================= */
+
+.btn{
+
+    border-radius:40px;
+
+    padding:10px 22px;
+
+    font-weight:600;
+
+}
+
+.btn-primary{
+
+    background:linear-gradient(90deg,#00d4ff,#0099ff);
+
+    border:none;
+
+}
+
+.btn-success{
+
+    background:linear-gradient(90deg,#00d68f,#00ff99);
+
+    border:none;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* ======== END PART 3B ======== */
+/* =========================================================
+   ATS RESULT CSS
+   PART 3C
+========================================================= */
+
+/* =========================
+        Badge
+========================= */
+
+.badge{
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+}
+
+/* =========================
+      Scrollbar
+========================= */
+
+.skill-card::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.skill-card::-webkit-scrollbar-thumb{
+
+    background:#00d4ff;
+
+    border-radius:20px;
+
+}
+
+.skill-card::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+/* =========================
+      Fade Animation
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.glass-card{
+
+    animation:fadeUp .8s ease;
+
+}
+
+/* =========================
+      Floating Score
+========================= */
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-6px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.score-circle{
+
+    width:220px;
+    height:220px;
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    overflow:visible;
+
+}
+
+
+/* =========================
+      Paragraph
+========================= */
+
+p{
+
+    color:#d6d6d6;
+
+    line-height:1.5;
+
+}
+
+/* =========================
+      Selection
+========================= */
+
+::selection{
+
+    background:#00d4ff;
+
+    color:#fff;
+
+}
+
+/* =========================
+      Smooth Scroll
+========================= */
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+/* =========================
+      Responsive
+========================= */
+
+@media(max-width:1200px){
+
+    .skill-card{
+
+        height:220px;
+
+    }
+
+}
+
+@media(max-width:992px){
+
+    .glass-card{
+
+        margin-bottom:20px;
+
+    }
+
+    .mini-stats{
+
+        grid-template-columns:repeat(3,1fr);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .container-fluid{
+
+        padding:15px;
+
+    }
+
+   .score-circle{
+
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+}
+
+    .score-circle svg{
+
+        width:170px;
+
+        height:170px;
+
+    }
+
+    .score-text h1{
+
+        font-size:38px;
+
+    }
+
+    .skill-card{
+
+        height:auto;
+
+    }
+
+    .stat-card{
+
+        margin-bottom:15px;
+
+    }
+
+}
+
+@media(max-width:576px){
+
+    .mini-stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+        margin-bottom:10px;
+
+    }
+
+    .btn.me-2{
+
+        margin-right:0 !important;
+
+    }
+
+}
+
+/* =========================
+      End
+========================= */
