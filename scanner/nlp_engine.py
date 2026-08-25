@@ -1,24 +1,42 @@
 import spacy
-
 from gliner import GLiNER
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-import spacy
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 
-# Load English NLP model
-nlp = spacy.load("en_core_web_sm")
-# Load GLiNER model
-gliner_model = GLiNER.from_pretrained(
-    "urchade/gliner_small-v2.1"
-)
+
+# Load spaCy only when it is actually needed
+nlp = None
+
+# Load GLiNER only when it is actually needed
+gliner_model = None
+
+
+def get_nlp():
+    global nlp
+
+    if nlp is None:
+        nlp = spacy.load("en_core_web_sm")
+
+    return nlp
+
+
+def get_gliner_model():
+    global gliner_model
+
+    if gliner_model is None:
+        gliner_model = GLiNER.from_pretrained(
+            "urchade/gliner_small-v2.1"
+        )
+
+    return gliner_model
 
 
 def preprocess_text(text):
 
-    doc = nlp(text.lower())
+    nlp_model = get_nlp()
+
+    doc = nlp_model(text.lower())
 
     tokens = []
 
@@ -49,8 +67,12 @@ def calculate_similarity(resume_text, job_description):
     )[0][0]
 
     return round(similarity * 100, 2)
+
+
 def extract_requirements(text):
-    
+
+    model = get_gliner_model()
+
     labels = [
         "job role",
         "seniority level",
@@ -69,7 +91,7 @@ def extract_requirements(text):
         "employment type"
     ]
 
-    entities = gliner_model.predict_entities(
+    entities = model.predict_entities(
         text,
         labels,
         threshold=0.40
@@ -88,9 +110,9 @@ def extract_requirements(text):
         if category not in requirements:
             requirements[category] = []
 
-        # Avoid duplicate entities
         if value.lower() not in [
-            item.lower() for item in requirements[category]
+            item.lower()
+            for item in requirements[category]
         ]:
             requirements[category].append(value)
 
