@@ -1,14 +1,9 @@
-import spacy
-from gliner import GLiNER
-
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
-# Load spaCy only when it is actually needed
+# These are loaded only when actually needed
 nlp = None
-
-# Load GLiNER only when it is actually needed
 gliner_model = None
 
 
@@ -16,6 +11,8 @@ def get_nlp():
     global nlp
 
     if nlp is None:
+        import spacy
+
         nlp = spacy.load("en_core_web_sm")
 
     return nlp
@@ -25,6 +22,8 @@ def get_gliner_model():
     global gliner_model
 
     if gliner_model is None:
+        from gliner import GLiNER
+
         gliner_model = GLiNER.from_pretrained(
             "urchade/gliner_small-v2.1"
         )
